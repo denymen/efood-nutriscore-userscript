@@ -136,6 +136,10 @@ muted text color is `#707070` (4.95:1 on white); value cells use `#333`.
 
 ## Invariants / gotchas
 
+- **Always bump `@version`** (header of `efood-nutriscore.user.js`) on **every** code change, plus a
+  README changelog line. The userscript manager only auto-updates via `@updateURL` when the version
+  increases — an unbumped fix (e.g. 6c520cf) never reaches users.
+
 - Rows are **not reordered** ("in-place numbering") — intentional, don't break it.
 - The `norm()` accent-stripping line contains **raw U+0300–U+036F characters** — don't rewrite them to
   escapes.
