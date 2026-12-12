@@ -230,14 +230,19 @@
   const NAME_HEADER_RE = /étel\s*neve/i;
 
   // Insert the # and 4 nutrition-column headers, and widen the day/summary rows' colspan from 3 to 9.
+  // A multi-week cart renders one table (or header block) per week, so every table and every
+  // "étel neve" header row is augmented — not just the first, or later weeks shift by 6 cells.
   function ensureHeader() {
-    const table = document.querySelector('table:has(tr.data-row)') || document.querySelector('table');
-    if (!table) return; // cards view — no table, nothing to augment
+    let tables = Array.from(document.querySelectorAll('table')).filter(t => t.querySelector('tr.data-row'));
+    if (!tables.length) tables = Array.from(document.querySelectorAll('table'));
+    tables.forEach(ensureTableHeader); // cards view — no table, nothing to augment
+  }
 
-    const headerRow = Array.from(table.querySelectorAll('thead tr'))
-      .find(tr => NAME_HEADER_RE.test(tr.textContent));
+  function ensureTableHeader(table) {
+    const headerRows = Array.from(table.querySelectorAll('thead tr'))
+      .filter(tr => NAME_HEADER_RE.test(tr.textContent));
 
-    if (headerRow) {
+    headerRows.forEach(headerRow => {
       if (!headerRow.querySelector('.efood-rank-col')) {
         const rankTh = document.createElement('th');
         rankTh.className = 'efood-rank-col';
@@ -272,7 +277,7 @@
           nameTh.after(...ths);
         }
       }
-    }
+    });
 
     const widen = cells => cells.forEach(c => { if (c.colSpan === 3) c.colSpan = 9; });
     widen(Array.from(table.querySelectorAll('thead tr:first-child th:first-child, thead tr:first-child td:first-child')));
