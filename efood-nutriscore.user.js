@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         e-Food – Cart Nutri-Score Ranking
 // @namespace    https://rendel.e-food.hu/
-// @version      1.4.0
+// @version      1.4.1
 // @description  Ranks and color-codes cart items by Nutri-Score (A–E), showing the letter in its own column plus nutrition values with decimals (Kcal, Carbs, Protein, Fat). Fiber/fruit-vegetable ratio is not in the API, so it is taken as 0. Data comes from the cart API.
 // @author       Claude
 // @homepageURL  https://github.com/denymen/efood-nutriscore-userscript
