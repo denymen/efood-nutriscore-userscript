@@ -69,6 +69,8 @@ The full color set (foreground/background/value colors + WCAG contrast ratios) i
   index by `food.name` (fixes the `food_name_*` typo + `*` mismatches).
 - **1.4.0** – bottom-right "Nutri-Score betöltése…" loading pill (hidden only after paint);
   fixes a crash on the menu's card view (`ensureHeader` guarded against a missing `<table>`).
+- **1.4.1** – every week's table header is augmented in multi-week carts (previously only the
+  first table, shifting later weeks' columns by 6 cells).
 
 ## Known limitations
 
